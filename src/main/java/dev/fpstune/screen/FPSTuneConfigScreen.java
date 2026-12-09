@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.function.Consumer;
 
-public final class FPSTuneConfigScreen extends Screen {
+public final class FPSTuneConfigScreen extends FPSTuneScreen {
 	private static final List<PerformanceProfile> PROFILE_OPTIONS = List.of(
 			PerformanceProfile.BALANCED,
 			PerformanceProfile.SMOOTHER_FRAMES,
@@ -51,7 +51,7 @@ public final class FPSTuneConfigScreen extends Screen {
 		int left = layout.left();
 		int contentWidth = layout.width();
 
-		addRenderableOnly(new StringWidget(
+		addLabel(new StringWidget(
 				(width - font.width(getTitle())) / 2,
 				6,
 				font.width(getTitle()),
@@ -59,7 +59,7 @@ public final class FPSTuneConfigScreen extends Screen {
 				getTitle(),
 				font
 		));
-		description = addRenderableOnly(new MultiLineTextWidget(
+		description = addLabel(new MultiLineTextWidget(
 				left,
 				20,
 				descriptionText(),
@@ -93,7 +93,7 @@ public final class FPSTuneConfigScreen extends Screen {
 					setFocused(profileButton);
 				}
 		));
-		profileHelp = addRenderableOnly(new MultiLineTextWidget(
+		profileHelp = addLabel(new MultiLineTextWidget(
 				left,
 				layout.profileHelpY(),
 				Component.translatable(currentProfile.helpKey()),
