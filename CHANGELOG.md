@@ -6,6 +6,13 @@
 
 # Changelog
 
+## FPS Tune v1.4.0 for Minecraft 26.4 (Fabric)
+
+- 🧩 Added **Minecraft 26.4 Fabric** (Java 25, Fabric Loader 0.20.1+, Fabric API `0.169.3+26.4`), shipped as the separate `fps-tune-mc26.4-1.4.0.jar`. Mod Menu 22 is optional.
+- ⚙️ Same particle controls, rain and snow modes, F6 toggle, overlay and settings pages as 26.3; FPS Tune stays off by default.
+- 🌧️ Hiding rain and snow follows 26.4's reworked weather renderer.
+- 🧪 Hosted build, tests, audits and a real-client smoke run (Mod Menu present and absent) pass. NeoForge 26.4 is not available yet because the loader is still beta.
+
 ## FPS Tune v1.4.0 - 2026-09-26
 
 - 🧩 **Added 2026-10-04: Minecraft 26.3 NeoForge.** Same features as the other v1.4.0 JARs. Rebuilt 2026-10-16 for stable NeoForge 26.3.0.86 or newer (originally built for 26.3.0.45-beta).
