@@ -4,7 +4,7 @@
   <img src="src/main/resources/assets/fpstune/icon.png" alt="FPS Tune logo" width="192">
 </p>
 
-FPS Tune is a client-side Fabric and NeoForge frame-time stability toolkit for Minecraft 1.21.1, 1.21.11, 26.2, 26.3, and 26.4 (26.4 is Fabric only). It applies opt-in controls to optional local rendering workloads when visual scenes become unusually heavy.
+FPS Tune is a client-side Fabric and NeoForge frame-time stability toolkit for Minecraft 1.21.1, 1.21.11, 26.2, 26.3, and 26.4 (no Forge build for 26.4 yet). It applies opt-in controls to optional local rendering workloads when visual scenes become unusually heavy.
 
 It is designed to protect the floor of the frame-time graph during particle storms and weather-heavy scenes, not to promise a universal FPS increase or replace broad rendering optimizers.
 
@@ -13,7 +13,7 @@ It is designed to protect the floor of the frame-time graph during particle stor
 | Item | Value |
 | --- | --- |
 | Minecraft | Current v1.4.0: 26.3 Fabric, NeoForge and Forge, 1.21.11 Fabric and NeoForge. Historical v1.2.5: 1.21.1 Fabric/NeoForge, 1.21.11 Fabric, 26.2 Fabric/NeoForge, and 26.3 Fabric. Separate JAR per target. |
-| Loader | Fabric 1.21.1: 0.16.14+; Fabric 1.21.11: 0.18.6+; Fabric 26.2: 0.19.3+; Fabric 26.3: 0.19.5+; Fabric 26.4: 0.20.1+; NeoForge 1.21.1: 21.1.250+; NeoForge 1.21.11: 21.11.45+; NeoForge 26.2: 26.2.0.77+; NeoForge 26.3: 26.3.0.86+; Forge 26.3: 66.0.9+. |
+| Loader | Fabric 1.21.1: 0.16.14+; Fabric 1.21.11: 0.18.6+; Fabric 26.2: 0.19.3+; Fabric 26.3: 0.19.5+; Fabric 26.4: 0.20.1+; NeoForge 26.4: 26.4.0.2-beta+; NeoForge 1.21.1: 21.1.250+; NeoForge 1.21.11: 21.11.45+; NeoForge 26.2: 26.2.0.77+; NeoForge 26.3: 26.3.0.86+; Forge 26.3: 66.0.9+. |
 | Environment | Client only |
 | Java | 21+ for 1.21.1 and 1.21.11; 25+ for 26.2, 26.3, and 26.4 |
 | Required dependency | Matching Fabric API for Fabric targets; NeoForge loader for NeoForge targets; Forge loader for the Forge target |
