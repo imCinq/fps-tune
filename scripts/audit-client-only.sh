@@ -13,6 +13,9 @@ case "$target" in
 	26.3-neoforge)
 		resource_directory="src/26.3-neoforge/resources"
 		;;
+	26.4-neoforge)
+		resource_directory="src/26.4-neoforge/resources"
+		;;
 	26.3-forge)
 		resource_directory="src/26.3-forge/resources"
 		;;
