@@ -64,9 +64,9 @@ Inspect `ParticleEngine.tick`, `ParticleEngine.add` and its exact queue insertio
 
 The isolated `:neoforge-26.1.2` project uses Java 25, ModDevGradle 2.0.148, and NeoForge 26.1.2.114. Its profile and source set live under `gradle/versions/26.1.2-neoforge.properties` and `src/26.1.2-neoforge`. The dedicated hosted workflow builds, runs shared tests, audits client-only boundaries and packaging, and launches the client under Xvfb. Startup coverage does not replace gameplay and visual settings checks.
 
-## Fabric 26.4 port
+## Fabric and NeoForge 26.4 port
 
-Use `./gradlew :clean :build -Pmc_target=26.4` only on GitHub-hosted runners. The `gradle/versions/26.4.properties` profile uses non-remapping Loom 1.19.7 (Gradle 9.8+), Fabric Loader 0.20.1, Fabric API `0.169.3+26.4`, and Mod Menu `22.0.0-rc.1`, and outputs `fps-tune-mc26.4-<version>.jar`. NeoForge 26.4 is not built: NeoForge only publishes `26.4.0.x-beta` loaders so far.
+Use `./gradlew :clean :build -Pmc_target=26.4` only on GitHub-hosted runners. The `gradle/versions/26.4.properties` profile uses non-remapping Loom 1.19.7 (Gradle 9.8+), Fabric Loader 0.20.1, Fabric API `0.169.3+26.4`, and Mod Menu `22.0.0-rc.1`, and outputs `fps-tune-mc26.4-<version>.jar`. NeoForge 26.4 is built as the isolated `neoforge-26.4` project against the beta loader `26.4.0.2-beta` (ModDevGradle 2.0.148); rebuild it against the first stable NeoForge 26.4. Forge has no 26.4 build yet. The NeoForge `GuiLayer.render` also lost its delta argument.
 
 26.4 changes the mod had to follow:
 
