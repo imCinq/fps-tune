@@ -7,7 +7,6 @@ import net.minecraft.client.gui.components.Checkbox;
 import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.client.gui.components.MultiLineTextWidget;
 import net.minecraft.client.gui.components.Tooltip;
-import net.minecraft.client.gui.components.tabs.GridLayoutTab;
 import net.minecraft.client.gui.components.tabs.Tab;
 import net.minecraft.client.gui.components.tabs.TabManager;
 import net.minecraft.client.gui.components.tabs.TabNavigationBar;
@@ -22,7 +21,7 @@ import java.util.Locale;
 import java.util.function.Function;
 import java.util.function.IntConsumer;
 
-public final class FPSTuneAdvancedConfigScreen extends Screen {
+public final class FPSTuneAdvancedConfigScreen extends FPSTuneScreen {
 	private static final List<Integer> PARTICLE_LIMIT_PRESETS = List.of(0, 100, 300, 600, 1_200, 10_000);
 	private static final List<Integer> NEARBY_PROTECTION_PRESETS = List.of(0, 50, 100, 150, 200, 300);
 	private static final List<Integer> NEARBY_RANGE_PRESETS = List.of(4, 8, 16, 24, 32);
@@ -388,7 +387,7 @@ public final class FPSTuneAdvancedConfigScreen extends Screen {
 	 * A tab whose widgets are placed by {@link FPSTuneSettingsLayout}. The grid only
 	 * records membership so the tab manager can add and remove the widgets.
 	 */
-	private static final class SettingsTab extends GridLayoutTab {
+	private static final class SettingsTab extends FPSTuneGridTab {
 		private int children;
 
 		SettingsTab(Component title) {
