@@ -13,6 +13,9 @@ case "$target" in
 	26.3-neoforge)
 		resource_directory="src/26.3-neoforge/resources"
 		;;
+	26.4.1-neoforge)
+		resource_directory="src/26.4.1-neoforge/resources"
+		;;
 	26.4-neoforge)
 		resource_directory="src/26.4-neoforge/resources"
 		;;
@@ -76,7 +79,7 @@ elif [[ "$target" == *-forge ]]; then
 	grep -Fq 'versionRange="${minecraft_version_range}"' "$metadata_file"
 	grep -Fq 'logoFile="assets/fpstune/icon.png"' "$metadata_file"
 else
-	jq -e --arg target "$target" '.environment == "client" and .depends.minecraft == $target' "$metadata_file" >/dev/null
+	jq -e --arg target "$target" '.environment == "client" and (.depends.minecraft == $target or ($target == "26.4" and .depends.minecraft == ">=26.4 <=26.4.1"))' "$metadata_file" >/dev/null
 	jq -e '(.contact.homepage | type) == "string" and (.contact.homepage | startswith("https://")) and (.contact.issues | type) == "string" and (.contact.issues | startswith("https://")) and (.contact.sources | type) == "string" and (.contact.sources | startswith("https://"))' "$metadata_file" >/dev/null
 fi
 jq -e '.required == true and (.client | type == "array") and (.client | length >= 1) and (.client | all(.[]; endswith("Mixin")))' "$mixin_file" >/dev/null

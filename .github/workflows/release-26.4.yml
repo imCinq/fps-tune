@@ -66,8 +66,8 @@ jobs:
         run: |
           set -euo pipefail
           project_version=$(sed -n 's/^mod_version=//p' gradle.properties)
-          artifact="build/libs/fps-tune-mc26.4-${project_version}.jar"
-          sources="build/libs/fps-tune-mc26.4-${project_version}-sources.jar"
+          artifact="build/libs/fps-tune-mc26.4.1-${project_version}.jar"
+          sources="build/libs/fps-tune-mc26.4.1-${project_version}-sources.jar"
           test -f "$artifact"
           test -f "$sources"
           unzip -p "$artifact" fabric.mod.json |
@@ -75,7 +75,7 @@ jobs:
               .id == "fpstune" and
               .version == $version and
               .environment == "client" and
-              .depends.minecraft == "26.4" and
+              .depends.minecraft == ">=26.4 <=26.4.1" and
               .depends.java == ">=25" and
               .icon == "assets/fpstune/icon.png"
             ' >/dev/null
