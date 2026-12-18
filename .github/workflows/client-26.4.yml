@@ -13,13 +13,14 @@ concurrency:
 
 jobs:
   client:
-    name: Client 26.4 (Mod Menu ${{ matrix.modmenu }})
+    name: Client ${{ matrix.minecraft }} (Mod Menu ${{ matrix.modmenu }})
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
         modmenu: ['present', 'absent']
+        minecraft: ['26.4.1', '26.4']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -40,15 +41,17 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE: 'true'
           SDL_VIDEODRIVER: x11
           MODMENU: ${{ matrix.modmenu }}
+          MINECRAFT: ${{ matrix.minecraft }}
         run: |
           args=()
+          if [[ "$MINECRAFT" == 26.4 ]]; then args+=(-Ptarget_override_minecraft_version=26.4 '-Ptarget_override_fabric_api_version=0.169.3+26.4'); fi
           if [[ "$MODMENU" == absent ]]; then args+=(-Pwithout_modmenu); fi
           xvfb-run -a ./gradlew runClientGameTest --no-daemon -Pmc_target=26.4 -Pclient_smoke_test "${args[@]}"
       - name: Upload client evidence
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: client-26.4-${{ matrix.modmenu }}
+          name: client-${{ matrix.minecraft }}-${{ matrix.modmenu }}
           path: |
             build/run/**/screenshots/**
             build/run/**/logs/latest.log
@@ -60,9 +63,17 @@ jobs:
           retention-days: 14
 
   neoforge:
-    name: NeoForge 26.4 client startup
+    name: NeoForge client startup (Minecraft ${{ matrix.minecraft }})
     runs-on: ubuntu-24.04
     timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - minecraft: '26.4.1'
+            overrides: ''
+          - minecraft: '26.4'
+            overrides: '-Ptarget_override_minecraft_version=26.4 -Ptarget_override_neoforge_version=26.4.0.2-beta'
 
     steps:
       - name: Check out source
@@ -88,9 +99,11 @@ jobs:
         env:
           LIBGL_ALWAYS_SOFTWARE: 'true'
           SDL_VIDEODRIVER: x11
+          OVERRIDES: ${{ matrix.overrides }}
         run: |
           set +e
-          timeout --signal=TERM --kill-after=15s 180s xvfb-run -a ./gradlew :neoforge-26.4:runClient --no-daemon > "$RUNNER_TEMP/neoforge-26.4-client.log" 2>&1
+          # shellcheck disable=SC2086
+          timeout --signal=TERM --kill-after=15s 180s xvfb-run -a ./gradlew :neoforge-26.4:runClient --no-daemon $OVERRIDES > "$RUNNER_TEMP/neoforge-26.4-client.log" 2>&1
           status=$?
           set -e
           if [[ "$status" -ne 0 && "$status" -ne 124 && "$status" -ne 143 ]]; then
@@ -107,7 +120,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: client-26.4-neoforge
+          name: client-${{ matrix.minecraft }}-neoforge
           path: |
             ${{ runner.temp }}/neoforge-26.4-client.log
             neoforge/26.4/run/**

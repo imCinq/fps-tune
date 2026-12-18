@@ -75,7 +75,7 @@ jobs:
               .id == "fpstune" and
               .version == $version and
               .environment == "client" and
-              .depends.minecraft == "26.4" and
+              .depends.minecraft == ">=26.4 <=26.4.1" and
               .depends.java == ">=25" and
               .icon == "assets/fpstune/icon.png"
             ' >/dev/null
