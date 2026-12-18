@@ -26,7 +26,8 @@ if (!targetProfileFile.isFile()) {
 	throw new GradleException("Unsupported mc_target '${targetMinecraft}'. Expected a profile in gradle/versions/.")
 }
 targetProfileFile.withInputStream { targetProfile.load(it) }
-def targetProperty = { String name -> targetProfile.getProperty(name) }
+// A -Ptarget_override_<name>=<value> property replaces a profile value, so CI can also build against an older patch release.
+def targetProperty = { String name -> providers.gradleProperty("target_override_${name}").orElse(targetProfile.getProperty(name)).get() }
 def javaLevel = targetProperty("java_version").toInteger()
 def usesLegacyModConfigurations = targetProperty("uses_legacy_mod_configurations").toBoolean()
 
