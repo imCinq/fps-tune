@@ -7,7 +7,7 @@ plugins {
 
 def targetProfile = new Properties()
 rootProject.file('gradle/versions/26.4-neoforge.properties').withInputStream { targetProfile.load(it) }
-def targetProperty = { String name -> providers.gradleProperty("target_override_${name}").orElse(targetProfile.getProperty(name)).get() }
+def targetProperty = { String name -> targetProfile.getProperty(name) }
 def javaLevel = targetProperty('java_version').toInteger()
 def metadataProperties = [
         mod_id                 : 'fpstune',
@@ -16,7 +16,7 @@ def metadataProperties = [
         mod_license             : 'MIT',
         minecraft_version      : targetProperty('minecraft_version'),
         minecraft_version_range: targetProperty('minecraft_version_range'),
-        neo_min_version        : targetProperty('neoforge_min_version')
+        neo_version            : targetProperty('neoforge_version')
 ]
 
 version = rootProject.property('mod_version')
