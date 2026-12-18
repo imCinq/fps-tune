@@ -14,8 +14,8 @@ This document separates hosted-build verification from graphical compatibility. 
 | 26.2 | NeoForge 26.2.0.77+ | 25+ | NeoForge loader | Native NeoForge Mods screen |
 | 26.3 | Fabric Loader 0.19.5+ | 25+ | Fabric API 0.160.6+26.3 | Optional Mod Menu 21.0.0-beta.1 |
 | 26.3 | NeoForge 26.3.0.86+ | 25+ | NeoForge loader | Native NeoForge Mods screen |
-| 26.4 | Fabric Loader 0.20.1+ | 25+ | Fabric API 0.169.3+26.4 | Optional Mod Menu 22.0.0-rc.1 |
-| 26.4 | NeoForge 26.4.0.2-beta+ (beta loader) | 25+ | NeoForge loader | Native NeoForge Mods screen |
+| 26.4, 26.4.1 | Fabric Loader 0.20.1+ | 25+ | Fabric API 0.169.3+26.4 / 0.170.0+26.4.1 | Optional Mod Menu 22.0.0-rc.1 |
+| 26.4, 26.4.1 | NeoForge 26.4.0.2-beta+ (beta loader) | 25+ | NeoForge loader | Native NeoForge Mods screen |
 
 NeoForge 26.3 was added to v1.4.0 on 2026-10-04, originally built against `26.3.0.45-beta`; on 2026-10-16 its JAR was rebuilt against stable NeoForge `26.3.0.86`, which it now requires. Use exactly one matching FPS Tune JAR per instance. Do not install multiple FPS Tune target JARs together.
 

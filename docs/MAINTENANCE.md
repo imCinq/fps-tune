@@ -64,6 +64,10 @@ Inspect `ParticleEngine.tick`, `ParticleEngine.add` and its exact queue insertio
 
 The isolated `:neoforge-26.1.2` project uses Java 25, ModDevGradle 2.0.148, and NeoForge 26.1.2.114. Its profile and source set live under `gradle/versions/26.1.2-neoforge.properties` and `src/26.1.2-neoforge`. The dedicated hosted workflow builds, runs shared tests, audits client-only boundaries and packaging, and launches the client under Xvfb. Startup coverage does not replace gameplay and visual settings checks.
 
+## Minecraft 26.4.1
+
+The 26.4 targets also cover Minecraft 26.4.1 with the same jars. 26.4.1 is a hotfix: every class FPS Tune hooks (`ParticleEngine`, `ClientLevel`, `WeatherEffectRenderer`, the screen classes) is byte-identical to 26.4, and the changed classes (`Minecraft`, `Camera`, `Identifier`, realms and render backends) only add members. The profiles now build against 26.4.1 (Fabric API `0.170.0+26.4.1`, NeoForge `26.4.1.1-beta`); the metadata accepts `26.4` through `26.4.1` (NeoForge keeps `26.4.0.2-beta` as its minimum loader). `client-26.4.yml` runs the real client on both versions by passing `-Ptarget_override_<profile key>=<value>` for 26.4.
+
 ## Fabric and NeoForge 26.4 port
 
 Use `./gradlew :clean :build -Pmc_target=26.4` only on GitHub-hosted runners. The `gradle/versions/26.4.properties` profile uses non-remapping Loom 1.19.7 (Gradle 9.8+), Fabric Loader 0.20.1, Fabric API `0.169.3+26.4`, and Mod Menu `22.0.0-rc.1`, and outputs `fps-tune-mc26.4-<version>.jar`. NeoForge 26.4 is built as the isolated `neoforge-26.4` project against the beta loader `26.4.0.2-beta` (ModDevGradle 2.0.148); rebuild it against the first stable NeoForge 26.4. Forge has no 26.4 build yet. The NeoForge `GuiLayer.render` also lost its delta argument.

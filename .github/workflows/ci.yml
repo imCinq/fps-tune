@@ -88,7 +88,7 @@ jobs:
         run: |
           mkdir -p "${{ runner.temp }}/compatibility-evidence"
           find "$HOME/.gradle/caches" .gradle -type f -name '*.jar' 2>/dev/null | while IFS= read -r candidate; do
-            if [[ "$(unzip -p "$candidate" version.json 2>/dev/null | jq -r '.id' 2>/dev/null)" == '26.4' ]] && jar tf "$candidate" 2>/dev/null | grep -qx 'net/minecraft/client/particle/ParticleEngine.class'; then
+            if [[ "$(unzip -p "$candidate" version.json 2>/dev/null | jq -r '.id' 2>/dev/null)" == '26.4.1' ]] && jar tf "$candidate" 2>/dev/null | grep -qx 'net/minecraft/client/particle/ParticleEngine.class'; then
               basename "$candidate" > ${{ runner.temp }}/compatibility-evidence/minecraft-jar.txt
               unzip -p "$candidate" version.json > ${{ runner.temp }}/compatibility-evidence/version.json
               sha256sum "$candidate" | cut -d " " -f 1 > ${{ runner.temp }}/compatibility-evidence/minecraft-jar.sha256
@@ -101,7 +101,7 @@ jobs:
             fi
           done
           test -s ${{ runner.temp }}/compatibility-evidence/ParticleEngine.txt
-          jq -e '.id == "26.4"' ${{ runner.temp }}/compatibility-evidence/version.json
+          jq -e '.id == "26.4.1"' ${{ runner.temp }}/compatibility-evidence/version.json
 
       - name: Upload Minecraft 26.4 compatibility evidence
         if: always() && matrix.mc_target == '26.4'
