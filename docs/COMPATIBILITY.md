@@ -33,6 +33,7 @@ NeoForge 26.3 was added to v1.4.0 on 2026-10-04, originally built against `26.3.
 | 26.3 NeoForge | `gradle/versions/26.3-neoforge.properties` and `neoforge-26.3` | `fps-tune-neoforge-26.3-<version>.jar` |
 | 26.4 Fabric | `gradle/versions/26.4.properties` (non-remapping Loom 1.19.7) | `fps-tune-mc26.4-<version>.jar` |
 | 26.4 NeoForge | `gradle/versions/26.4-neoforge.properties` and `neoforge-26.4` | `fps-tune-neoforge-26.4-<version>.jar` |
+| 26.4.1 NeoForge | `gradle/versions/26.4.1-neoforge.properties` and `neoforge-26.4.1` | `fps-tune-neoforge-26.4.1-<version>.jar` |
 
 ## Verification status
 

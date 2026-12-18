@@ -23,7 +23,7 @@ config="fpstune.mixins.json"
 [[dependencies.fpstune]]
 modId="neoforge"
 type="required"
-versionRange="[${neo_min_version},)"
+versionRange="[${neo_version},)"
 ordering="NONE"
 side="CLIENT"
 

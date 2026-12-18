@@ -66,7 +66,9 @@ The isolated `:neoforge-26.1.2` project uses Java 25, ModDevGradle 2.0.148, and 
 
 ## Minecraft 26.4.1
 
-The 26.4 targets also cover Minecraft 26.4.1 with the same jars. 26.4.1 is a hotfix: every class FPS Tune hooks (`ParticleEngine`, `ClientLevel`, `WeatherEffectRenderer`, the screen classes) is byte-identical to 26.4, and the changed classes (`Minecraft`, `Camera`, `Identifier`, realms and render backends) only add members. The profiles now build against 26.4.1 (Fabric API `0.170.0+26.4.1`, NeoForge `26.4.1.1-beta`); the metadata accepts `26.4` through `26.4.1` (NeoForge keeps `26.4.0.2-beta` as its minimum loader). `client-26.4.yml` runs the real client on both versions by passing `-Ptarget_override_<profile key>=<value>` for 26.4.
+Fabric: the 26.4 target also covers Minecraft 26.4.1 with the same jar. 26.4.1 is a hotfix: every class FPS Tune hooks (`ParticleEngine`, `ClientLevel`, `WeatherEffectRenderer`, the screen classes) is byte-identical to 26.4, and the changed classes (`Minecraft`, `Camera`, `Identifier`, realms and render backends) only add members. The profile builds against 26.4.1 (Fabric API `0.170.0+26.4.1`) and the metadata accepts `26.4` through `26.4.1`. `client-26.4.yml` runs the real client on both versions, passing `-Ptarget_override_<profile key>=<value>` for 26.4.
+
+NeoForge: NeoForge 26.4.1 renamed the GUI layer API to HUD (`RegisterGuiLayersEvent` to `RegisterHudLayersEvent`, `VanillaGuiLayers` to `VanillaHudLayers`, `GuiLayer` to `HudLayer`), so 26.4.1 is its own isolated project `:neoforge-26.4.1` (`neoforge/26.4.1`, `src/26.4.1-neoforge`, `gradle/versions/26.4.1-neoforge.properties`, NeoForge `26.4.1.1-beta`) producing `fps-tune-neoforge-26.4.1-<version>.jar`. The 26.4 NeoForge jar stays 26.4 only.
 
 ## Fabric and NeoForge 26.4 port
 
