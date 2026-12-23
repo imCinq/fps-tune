@@ -73,6 +73,7 @@ sourceSets {
 	main {
 		java {
 			srcDirs = ["src/main/java"]
+			targetProfile.getProperty("shared_source_directories").split(",").each { srcDir "${it}/java" }
 			def targetJavaDirectory = targetProperty("source_directory") + "/java"
 			if (targetJavaDirectory != "src/main/java") {
 				srcDir targetJavaDirectory
