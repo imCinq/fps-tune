@@ -27,3 +27,8 @@ Thumbs.db
 # Local workspace drafts and user-facing deliverables
 work/
 outputs/
+
+# Local assistant notes
+AGENTS.md
+CLAUDE.md
+.codex/
