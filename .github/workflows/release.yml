@@ -52,13 +52,13 @@ jobs:
           test "$commit_verified" = "true"
 
       - name: Set up Java 25
-        uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: '25'
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6 # v6.4.0
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
       - name: Build and audit the stable 26.3 targets
         run: |
@@ -75,7 +75,7 @@ jobs:
           cp "build/libs/fps-tune-mc26.3-$project_version-sources.jar" release/
 
       - name: Set up Java 21
-        uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: '21'
@@ -207,7 +207,7 @@ jobs:
 
       - name: Upload release files for draft staging
         if: github.event_name == 'push'
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: fps-tune-release-${{ github.ref_name }}
           path: release/*
@@ -219,8 +219,6 @@ jobs:
     if: github.event_name == 'push'
     needs: build-and-stage
     runs-on: ubuntu-latest
-    environment:
-      name: release
     permissions:
       actions: read
       contents: write

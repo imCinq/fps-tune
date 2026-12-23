@@ -13,12 +13,13 @@
 | Path | Contents |
 | --- | --- |
 | `src/main`, `src/test` | Shared code and tests |
+| `src/common` | Code shared by some versions, listed in each target's build |
 | `src/<version>` | Fabric code for one Minecraft version |
 | `src/<version>-neoforge`, `src/<version>-forge` | NeoForge and Forge code |
 | `gradle/versions` | Version profiles |
 | `neoforge/`, `forge/` | Separate Gradle projects |
 
-Several classes exist once per target, so apply a change to every target that needs it.
+Some classes differ between versions, so check `src/common` and every `src/<version>` copy when changing one.
 
 ## Building
 

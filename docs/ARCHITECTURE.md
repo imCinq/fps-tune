@@ -20,7 +20,7 @@ FPS Tune is a client-only Fabric, NeoForge and Forge mod. The runtime path is in
 | `WeatherEffectRendererMixin` | Connects the weather controller to the version-specific precipitation boundary: `WeatherEffectRenderer.render` on 1.21.11, and the `WeatherEffectRenderer.render(WeatherRenderState, RenderPass, RenderPipeline)` method on 26.x, without suppressing world-border geometry. |
 | `ModMenuIntegration` | Exposes the optional in-game configuration entrypoint without adding runtime behavior outside the client. |
 | `FPSTuneConfigScreen` | Main settings screen: master switch, performance profile with a one-line explanation, quick switches for particles, rain and snow and the overlay, and Advanced settings. Edits a copied configuration and persists it only after an explicit Done action. |
-| `FPSTuneAdvancedConfigScreen` | Advanced settings in vanilla tabs (Particles, Weather, Display). Each tab has a Reset button; fine-tuning rows stay behind Show more unless the player already changed them. `FPSTuneTabBars` in each target source set bridges the tab-bar API, which changed between 1.21.11 and 26.x. |
+| `FPSTuneAdvancedConfigScreen` | Advanced settings in vanilla tabs (Particles, Weather, Display). Each tab has a Reset button; fine-tuning rows stay behind Show more unless the player already changed them. A per-version `FPSTuneTabBars` bridges the tab-bar API, which changed between 1.21.11 and 26.x. |
 | `FPSTuneSettingsLayout` | Scroll-free geometry for both screens, unit tested down to a 320x240 GUI. |
 | `FPSTuneHud` | Renders the optional local diagnostics overlay through the target version's Fabric HUD API or NeoForge GUI-layer API. |
 
