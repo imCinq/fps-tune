@@ -2,46 +2,10 @@
 
 set -euo pipefail
 
-target="${1:-${MC_TARGET:-26.2}}"
+target="${1:-${MC_TARGET:-26.3}}"
 case "$target" in
-	26.1.2-neoforge)
-		resource_directory="src/26.1.2-neoforge/resources"
-		;;
-	26.2-neoforge)
-		resource_directory="src/26.2-neoforge/resources"
-		;;
-	26.3-neoforge)
-		resource_directory="src/26.3-neoforge/resources"
-		;;
-	26.4.1-neoforge)
-		resource_directory="src/26.4.1-neoforge/resources"
-		;;
-	26.4-neoforge)
-		resource_directory="src/26.4-neoforge/resources"
-		;;
-	26.3-forge)
-		resource_directory="src/26.3-forge/resources"
-		;;
-	1.21.1-neoforge)
-		resource_directory="src/1.21.1-neoforge/resources"
-		;;
-	1.21.11-neoforge)
-		resource_directory="src/1.21.11-neoforge/resources"
-		;;
-	26.2)
-		resource_directory="src/26.2/resources"
-		;;
-	26.3)
-		resource_directory="src/26.3/resources"
-		;;
-	26.4)
-		resource_directory="src/26.4/resources"
-		;;
-	1.21.1)
-		resource_directory="src/1.21.1/resources"
-		;;
-	1.21.11)
-		resource_directory="src/1.21.11/resources"
+	1.21.11 | 1.21.11-neoforge | 26.3 | 26.3-neoforge | 26.3-forge | 26.4 | 26.4-neoforge | 26.4.1-neoforge)
+		resource_directory="src/$target/resources"
 		;;
 	*)
 		echo "Unsupported target '$target'." >&2

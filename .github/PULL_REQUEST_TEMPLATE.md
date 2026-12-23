@@ -7,7 +7,7 @@ Describe what changed and why.
 - [ ] Hosted CI build passes
 - [ ] Hosted client-only audit passes
 - [ ] New or changed behavior has tests
-- [ ] Graphical `runClient` test completed when rendering or mixins changed
+- [ ] In-game test completed when rendering or mixins changed
 
 ## Trust boundary
 
