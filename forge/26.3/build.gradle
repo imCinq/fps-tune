@@ -1,7 +1,7 @@
 plugins {
     id 'java-library'
     id 'maven-publish'
-    id 'net.minecraftforge.gradle' version '7.0.40'
+    id 'net.minecraftforge.gradle' version '7.0.42'
     id 'idea'
 }
 
@@ -38,6 +38,9 @@ sourceSets {
         java {
             srcDirs = [
                     rootProject.file('src/main/java'),
+                    rootProject.file('src/common/mc26/java'),
+                    rootProject.file('src/common/mc26.3/java'),
+                    rootProject.file('src/common/screen-pre26.4/java'),
                     rootProject.file('src/26.3-forge/java')
             ]
             exclude 'dev/fpstune/integration/ModMenuIntegration.java'

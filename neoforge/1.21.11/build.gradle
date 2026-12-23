@@ -1,7 +1,7 @@
 plugins {
     id 'java-library'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.148'
+    id 'net.neoforged.moddev' version '2.0.150'
     id 'idea'
 }
 
@@ -36,6 +36,7 @@ sourceSets {
         java {
             srcDirs = [
                     rootProject.file('src/main/java'),
+                    rootProject.file('src/common/screen-pre26.4/java'),
                     rootProject.file('src/1.21.11/java'),
                     rootProject.file('src/1.21.11-neoforge/java')
             ]
@@ -44,9 +45,7 @@ sourceSets {
             ]
             def excludedFabricBridgeSources = [
                     'dev/fpstune/FPSTuneClient.java',
-                    'dev/fpstune/FPSTuneHud.java',
-                    'dev/fpstune/mixin/LevelRainParticlesMixin.java',
-                    'dev/fpstune/mixin/WeatherEffectRendererMixin.java'
+                    'dev/fpstune/FPSTuneHud.java'
             ]
             exclude { details ->
                 def normalized = details.file.toPath().normalize()

@@ -1,16 +1,33 @@
 # Contributing
 
-FPS Tune targets Minecraft 1.21.1 and 1.21.11 with Java 21, plus Minecraft 26.2 with Java 25. Keep compatibility-sensitive work aligned with the matching version profile.
+## Ground rules
 
-- Keep it client-only and limited to optional local rendering workloads and render scheduling.
-- Do not add telemetry, custom networking, packet manipulation, combat logic, movement changes, inventory automation, targeting, or click simulation.
-- Keep the optimization disabled by default.
-- Keep Mod Menu integration optional and local; use native client widgets unless a reviewed dependency is necessary.
-- Add tests for bug fixes and behavior changes.
-- Update `docs/PRIVACY.md` if any new data is read, stored, or transmitted.
+- Client-only. No networking, telemetry, packet changes, or anything that affects gameplay (combat, movement, inventory, targeting, clicking).
+- Off by default.
+- Prefer narrow, measurable changes.
+- Settings text is written for players: plain words and the visible trade-off.
+- Add tests for bug fixes and behavior changes, and update `docs/PRIVACY.md` if any new data is read or stored.
 
-Verification:
+## Layout
 
-Open a pull request or trigger the GitHub Actions CI workflow manually. The hosted matrix builds all eight target profiles (four Fabric and four NeoForge), runs the unit tests and repository audits, and uploads the verified artifacts. Do not install, download, or run Java, any JDK, Gradle, the Gradle Wrapper distribution, or project dependencies on the owner's device.
+| Path | Contents |
+| --- | --- |
+| `src/main`, `src/test` | Shared code and tests |
+| `src/common` | Code shared by some versions, listed in each target's build |
+| `src/<version>` | Fabric code for one Minecraft version |
+| `src/<version>-neoforge`, `src/<version>-forge` | NeoForge and Forge code |
+| `gradle/versions` | Version profiles |
+| `neoforge/`, `forge/` | Separate Gradle projects |
 
-Mixin changes must also be checked against the affected Minecraft client bytecode for each changed target and tested in a GitHub-hosted or other owner-approved remote graphical client environment.
+Some classes differ between versions, so check `src/common` and every `src/<version>` copy when changing one.
+
+## Building
+
+- Fabric: `./gradlew build -Pmc_target=26.3` (or `26.4`, `1.21.11`)
+- NeoForge and Forge: `./gradlew :neoforge-26.3:build` or `:forge-26.3:build`
+
+CI builds every target on each pull request. Mixins depend on Minecraft internals, so check the target bytecode before changing one and test it in a running client.
+
+## Releases
+
+Pushing an annotated `vX.Y.Z` tag (`vX.Y.Z-mc26.4` for 26.4) builds a draft release with JARs, sources and checksums. Publish it after testing in game.
