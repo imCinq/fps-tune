@@ -19,7 +19,7 @@ import java.util.Map;
 
 @Mixin(ParticleEngine.class)
 public abstract class ParticleEngineMixin {
-	// Render type to particle group (1.21.11+) or queue (1.21.1); ParticleCounts reads either.
+	// Render type to particle group; ParticleCounts reads it.
 	@Shadow
 	@Final
 	private Map<?, ?> particles;

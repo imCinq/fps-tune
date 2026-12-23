@@ -1,7 +1,7 @@
 plugins {
     id 'java-library'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.148'
+    id 'net.neoforged.moddev' version '2.0.150'
     id 'idea'
 }
 
@@ -35,6 +35,8 @@ sourceSets {
         java {
             srcDirs = [
                     rootProject.file('src/main/java'),
+                    rootProject.file('src/common/mc26/java'),
+                    rootProject.file('src/common/mc26.4/java'),
                     rootProject.file('src/26.4.1-neoforge/java')
             ]
             exclude 'dev/fpstune/integration/ModMenuIntegration.java'

@@ -4,7 +4,7 @@ buildscript {
 		mavenCentral()
 	}
 	dependencies {
-		def target = project.findProperty("mc_target") ?: "26.2"
+		def target = project.findProperty("mc_target") ?: "26.3"
 		def profile = new Properties()
 		file("gradle/versions/${target}.properties").withInputStream { profile.load(it) }
 		classpath "net.fabricmc:fabric-loom:${profile.getProperty("loom_version")}"
@@ -15,7 +15,7 @@ plugins {
 	id "maven-publish"
 }
 
-def targetMinecraft = providers.gradleProperty("mc_target").orElse("26.2").get()
+def targetMinecraft = providers.gradleProperty("mc_target").orElse("26.3").get()
 apply plugin: targetMinecraft.startsWith("1.")
 		? "net.fabricmc.fabric-loom-remap"
 		: "net.fabricmc.fabric-loom"
@@ -73,24 +73,15 @@ sourceSets {
 	main {
 		java {
 			srcDirs = ["src/main/java"]
+			targetProfile.getProperty("shared_source_directories").split(",").each { srcDir "${it}/java" }
 			def targetJavaDirectory = targetProperty("source_directory") + "/java"
 			if (targetJavaDirectory != "src/main/java") {
 				srcDir targetJavaDirectory
-			}
-			def excludedRootJavaSources = targetProperty("excluded_root_java_sources").split(",").findAll { !it.isBlank() }
-			exclude { details ->
-				details.file.toPath().normalize().startsWith(file("src/main/java").toPath().normalize())
-						&& excludedRootJavaSources.any { details.file.toPath().normalize() == file("src/main/java/${it}").toPath().normalize() }
 			}
 		}
 		resources {
 			def targetResourceDirectory = targetProperty("source_directory") + "/resources"
 			srcDirs = ["src/main/resources", targetResourceDirectory]
-			def excludedRootResources = targetProperty("excluded_root_resources").split(",").findAll { !it.isBlank() }
-			exclude { details ->
-				details.file.toPath().normalize().startsWith(file("src/main/resources").toPath().normalize())
-						&& excludedRootResources.any { details.file.toPath().normalize() == file("src/main/resources/${it}").toPath().normalize() }
-			}
 		}
 	}
 	test {
